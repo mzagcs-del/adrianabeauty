@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adriana Roca Beauty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --azul-pastel: #d1e9f6;
+            --azul-medio: #a7c7e7;
+            --azul-oscuro: #89b0d6;
+            --texto: #4a4a4a;
+            --blanco: #ffffff;
+            --gris-claro: #f4f7f6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--blanco);
+            color: var(--texto);
+            line-height: 1.6;
+        }
+
+        /* --- Header --- */
+        header {
+            background: var(--azul-pastel);
+            padding: 1.5rem 5%;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-weight: 600;
+            color: #333;
+            letter-spacing: 1px;
+        }
+
+        /* --- Slider Section --- */
+        .slider-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 3rem auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Filtro oscuro para que el texto resalte sobre la foto */
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .slide h2 {
+            position: relative;
+            color: var(--blanco);
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+
+        /* --- Brands Section --- */
+        .brands {
+            padding: 3rem 5%;
+            text-align: center;
+            background-color: var(--gris-claro);
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .brands h3 {
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            color: #333;
+        }
+
+        .brand-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .brand-item {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #222;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        /* Estilos diferenciados para simular los logos */
+        .brand-vogue { font-family: 'Times New Roman', Times, serif; }
+        .brand-maybelline { font-family: Arial, sans-serif; font-weight: 900; letter-spacing: 1px; }
+        .brand-dior { font-family: 'Times New Roman', Times, serif; font-style: italic; }
+
+        /* --- Order Form Section --- */
+        .order-section {
+            padding: 4rem 5%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .order-form {
+            background: var(--azul-pastel);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .order-form h2 { 
+            margin-bottom: 1.5rem; 
+            text-align: center; 
+            color: #333;
+        }
+
+        .order-form input, .order-form select, .order-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 1.2rem;
+            border: 1px solid #fff;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .order-form input:focus, .order-form select:focus, .order-form textarea:focus {
+            border: 1px solid var(--azul-oscuro);
+        }
+
+        .btn-send {
+            background-color: var(--azul-oscuro);
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.1s;
+        }
+
+        .btn-send:hover { 
+            background-color: #729bc4; 
+        }
+
+        .btn-send:active {
+            transform: scale(0.98);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #2b2b2b;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .instagram-link {
+            color: var(--azul-pastel);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .instagram-link:hover {
+            color: var(--blanco);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .slide { height: 300px; }
+            .slide h2 { font-size: 2rem; }
+            .brand-grid { gap: 2rem; }
+            .brand-item { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Adriana Roca Beauty</h1>
+    </header>
+
+    <section class="slider-container">
+        <div class="slides" id="slides">
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=1000&q=80');">
+                <h2>Labiales</h2>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1599305090598-fe179d501227?auto=format&fit=crop&w=1000&q=80');">
+                <h2>Rubores</h2>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1512496115851-a408bd0e59d3?auto=format&fit=crop&w=1000&q=80');">
+                <h2>Sombras</h2>
+            </div>
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1000&q=80');">
+                <h2>Brochas</h2>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands">
+        <h3>Nuestras Marcas</h3>
+        <div class="brand-grid">
+            <div class="brand-item brand-vogue">VOGUE</div>
+            <div class="brand-item brand-maybelline">MAYBELLINE<br><span style="font-size: 0.6rem; letter-spacing: 2px;">NEW YORK</span></div>
+            <div class="brand-item brand-dior">Dior</div>
+        </div>
+    </section>
+
+    <section class="order-section">
+        <div class="order-form">
+            <h2>Haz tu Pedido</h2>
+            <input type="text" id="nombre" placeholder="Tu Nombre" required>
+            
+            <select id="producto">
+                <option value="Labiales">Labiales</option>
+                <option value="Rubores">Rubores</option>
+                <option value="Sombras">Sombras</option>
+                <option value="Brochas">Brochas</option>
+                <option value="Varios productos">Varios productos</option>
+            </select>
+            
+            <textarea id="detalle" placeholder="Detalles de tu pedido (tonos, cantidad, marca...)" rows="4" required></textarea>
+            
+            <button class="btn-send" onclick="enviarWhatsApp()">Enviar pedido por WhatsApp</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>
+            Síguenos en Instagram<br><br>
+            <a href="https://instagram.com/adriana.rocaa" class="instagram-link" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                @adriana.rocaa
+            </a>
+        </p>
+        <p style="font-size: 0.8rem; margin-top: 20px; color: #888;">&copy; 2026 Adriana Roca Beauty. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Lógica del Slider Automático
+        let index = 0;
+        const slides = document.getElementById('slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
+        
+        function moveSlider() {
+            index++;
+            if (index >= totalSlides) {
+                index = 0;
+            }
+            slides.style.transform = `translateX(-${index * 100}%)`;
+        }
+        
+        // Cambia de imagen cada 3.5 segundos
+        setInterval(moveSlider, 3500);
+
+        // Lógica de WhatsApp
+        function enviarWhatsApp() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const producto = document.getElementById('producto').value;
+            const detalle = document.getElementById('detalle').value.trim();
+            const numero = "59177379113"; // Número de Bolivia
+
+            // Validación simple
+            if(nombre === "" || detalle === "") { 
+                alert("Por favor, completa tu nombre y los detalles de tu pedido."); 
+                return; 
+            }
+
+            // Armar el mensaje
+            const mensaje = `¡Hola Adriana! Soy ${nombre}.%0A%0AQuisiera hacer un pedido de la categoría: *${producto}*.%0A%0ADetalles del pedido:%0A${detalle}%0A%0A¡Quedo atenta/o a tu respuesta!`;
+            
+            // Redirigir a WhatsApp
+            const url = `https://api.whatsapp.com/send?phone=${numero}&text=${mensaje}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
